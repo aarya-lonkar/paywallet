@@ -22,9 +22,7 @@ A digital wallet application built with Java and Spring Boot. Users create a wal
 | Build tool | Maven |
 | Frontend | HTML, CSS, JavaScript (served by Spring Boot) |
 
-## Screenshots
-![Dashboard](screenshots/Dashboard.png)
-![Login](screenshots/Login.png)
+
 
 ## Project structure
 ```

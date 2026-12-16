@@ -1,0 +1,94 @@
+:root {
+  --bg: #0b1020;
+  --panel: #151b32;
+  --text: #f1f5f9;
+  --muted: #94a3b8;
+  --primary: #6366f1;
+  --green: #22c55e;
+  --red: #ef4444;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: Inter, system-ui, sans-serif;
+  background: radial-gradient(circle at top, #1e2a5a, var(--bg) 60%);
+  color: var(--text);
+  display: flex;
+  justify-content: center;
+  padding: 24px;
+}
+.app { width: 100%; max-width: 440px; }
+.hidden { display: none !important; }
+
+.brand { font-size: 36px; margin: 40px 0 4px; }
+.brand.small { font-size: 22px; margin: 0; }
+.brand span { color: var(--primary); }
+.tagline { color: var(--muted); margin: 0 0 24px; }
+
+.panel { background: var(--panel); padding: 28px; border-radius: 20px; margin-top: 24px; }
+.tabs { display: flex; gap: 8px; margin-bottom: 20px; }
+.tab { flex: 1; background: transparent; border: 1px solid #2a3358; color: var(--muted); padding: 10px; border-radius: 10px; cursor: pointer; }
+.tab.active { background: var(--primary); border-color: var(--primary); color: #fff; }
+
+form { display: flex; flex-direction: column; gap: 12px; }
+input {
+  padding: 14px 16px; border-radius: 12px; border: 1px solid #2a3358;
+  background: #0f1428; color: var(--text); font-size: 16px; outline: none;
+}
+input:focus { border-color: var(--primary); }
+button { font-family: inherit; font-size: 16px; cursor: pointer; }
+.primary { background: var(--primary); color: #fff; border: none; padding: 14px; border-radius: 12px; font-weight: 600; }
+.primary:hover { filter: brightness(1.1); }
+.primary:disabled { opacity: 0.6; cursor: wait; }
+.ghost { background: transparent; border: 1px solid #2a3358; color: var(--text); padding: 14px; border-radius: 12px; }
+.link { background: none; border: none; color: var(--muted); }
+.link:hover { color: var(--text); }
+
+.top { display: flex; justify-content: space-between; align-items: center; margin: 8px 0 20px; }
+
+.card {
+  background: linear-gradient(135deg, #6366f1, #8b5cf6 55%, #ec4899);
+  border-radius: 24px; padding: 28px; box-shadow: 0 20px 50px rgba(99, 102, 241, 0.35);
+}
+.card-label { margin: 0; opacity: 0.85; font-size: 14px; }
+.balance { font-size: 44px; margin: 8px 0 28px; }
+.card-foot { display: flex; justify-content: space-between; opacity: 0.9; font-size: 14px; }
+
+.actions { display: flex; gap: 12px; margin: 20px 0 8px; }
+.action {
+  flex: 1; padding: 16px; border-radius: 14px; border: 1px solid #2a3358;
+  background: var(--panel); color: var(--text); font-weight: 600;
+  transition: transform 0.15s, border-color 0.15s;
+}
+.action:hover { transform: translateY(-2px); border-color: var(--primary); }
+
+.section-title { margin: 28px 0 12px; color: var(--muted); font-size: 14px; text-transform: uppercase; letter-spacing: 1px; }
+.tx-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 10px; }
+.tx { display: flex; justify-content: space-between; align-items: center; background: var(--panel); padding: 14px 16px; border-radius: 14px; animation: slide 0.3s ease; }
+.tx small { display: block; color: var(--muted); margin-top: 2px; }
+.tx .amt { font-weight: 700; }
+.tx .credit { color: var(--green); }
+.tx .debit { color: var(--red); }
+.empty { color: var(--muted); text-align: center; padding: 24px 0; }
+
+.modal { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.6); display: flex; align-items: center; justify-content: center; padding: 24px; }
+.modal-box { background: var(--panel); padding: 28px; border-radius: 20px; width: 100%; max-width: 380px; animation: pop 0.2s ease; }
+.modal-box h3 { margin-top: 0; }
+.quick { display: flex; gap: 8px; }
+.quick button { flex: 1; background: #0f1428; border: 1px solid #2a3358; color: var(--text); padding: 10px; border-radius: 10px; font-size: 14px; }
+.quick button:hover { border-color: var(--primary); }
+.modal-actions { display: flex; gap: 12px; margin-top: 8px; }
+.modal-actions button { flex: 1; }
+
+.toast {
+  position: fixed; bottom: 30px; left: 50%; transform: translate(-50%, 100px);
+  padding: 14px 22px; border-radius: 12px; color: #fff; font-weight: 600;
+  opacity: 0; transition: all 0.3s; max-width: 90%; text-align: center;
+}
+.toast.show { transform: translate(-50%, 0); opacity: 1; }
+.toast.success { background: var(--green); }
+.toast.error { background: var(--red); }
+
+@keyframes slide { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@keyframes pop { from { opacity: 0; transform: scale(0.95); } to { opacity: 1; transform: none; } }
